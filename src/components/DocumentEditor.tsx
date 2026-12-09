@@ -716,6 +716,19 @@ export function DocumentEditor({
               Inflates all unit prices for the client document (e.g. 10 for
               commission). Client sees marked-up prices only.
             </p>
+            <label className="checkbox-label">
+              <input
+                type="checkbox"
+                checked={state.showItemPrices !== false}
+                onChange={(e) => patch({ showItemPrices: e.target.checked })}
+              />
+              Show price of each item on the client document
+            </label>
+            <p className="helper">
+              {state.showItemPrices !== false
+                ? "The client sees unit prices, amounts and section subtotals."
+                : "The client sees items and quantities only, plus the total price. You still see every price here."}
+            </p>
             <div className="grid two">
               <label>
                 Discount type

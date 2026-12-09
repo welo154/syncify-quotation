@@ -15,6 +15,13 @@ function formatDate(d: string) {
   }).format(x);
 }
 
+function unitLabel(unit?: string) {
+  const u = (unit || "").trim();
+  if (!u) return "Pcs";
+  if (u.toLowerCase() === "piece") return "Pcs";
+  return u.charAt(0).toUpperCase() + u.slice(1);
+}
+
 function meta(title: string, val: string, cls = "") {
   return (
     <div>
@@ -45,6 +52,9 @@ export function DocumentPreview({
 }) {
   const t = computeTotals(doc);
   const currency = doc.currency;
+  // Staff can hide per-item pricing so the client only sees the overall total.
+  const showPrices = doc.showItemPrices !== false;
+  const hasInstallation = doc.installationPercent > 0 || t.installationOriginal > 0;
   const productSections = doc.sections.filter((s) => !s.locked);
   const visible = productSections.filter((s) =>
     s.items.some((i) => i.name.trim())
@@ -110,14 +120,22 @@ export function DocumentPreview({
                   <span className="quote-section-title">{s.name}</span>
                   {s.optional ? <span className="optional-tag">OPTIONAL</span> : null}
                 </div>
-                <table className="quote-table">
+                <table className={`quote-table${showPrices ? "" : " no-prices"}`}>
                   <thead>
-                    <tr>
-                      <th>Item / description</th>
-                      <th>Qty</th>
-                      <th>Unit price</th>
-                      <th style={{ textAlign: "right" }}>Amount</th>
-                    </tr>
+                    {showPrices ? (
+                      <tr>
+                        <th>Item / description</th>
+                        <th>Qty</th>
+                        <th>Unit price</th>
+                        <th style={{ textAlign: "right" }}>Amount</th>
+                      </tr>
+                    ) : (
+                      <tr>
+                        <th>Item / description</th>
+                        <th>Qty</th>
+                        <th>Unit</th>
+                      </tr>
+                    )}
                   </thead>
                   <tbody>
                     {items.map((i) => {
@@ -135,23 +153,67 @@ export function DocumentPreview({
                             ) : null}
                           </td>
                           <td>{i.qty}</td>
-                          <td>{formatMoney(unit, currency)}</td>
-                          <td>{formatMoney(i.qty * unit, currency)}</td>
+                          {showPrices ? (
+                            <>
+                              <td>{formatMoney(unit, currency)}</td>
+                              <td>{formatMoney(i.qty * unit, currency)}</td>
+                            </>
+                          ) : (
+                            <td>{unitLabel(i.unit)}</td>
+                          )}
                         </tr>
                       );
                     })}
                   </tbody>
                 </table>
-                <div className="quote-section-subtotal">
-                  {s.optional ? "Optional " : ""}
-                  Section subtotal{" "}
-                  <strong>{formatMoney(subtotal, currency)}</strong>
-                </div>
+                {showPrices ? (
+                  <div className="quote-section-subtotal">
+                    {s.optional ? "Optional " : ""}
+                    Section subtotal{" "}
+                    <strong>{formatMoney(subtotal, currency)}</strong>
+                  </div>
+                ) : null}
               </section>
             );
           })}
 
-          {(doc.installationPercent > 0 || t.installationOriginal > 0) && (
+          {hasInstallation && !showPrices && (
+            <section className="quote-section">
+              <div className="quote-section-head">
+                <span className="quote-section-num">
+                  {String(visible.length + 1).padStart(2, "0")}
+                </span>
+                <span className="quote-section-title">Installation</span>
+              </div>
+              <table className="quote-table no-prices">
+                <thead>
+                  <tr>
+                    <th>Item / description</th>
+                    <th>Qty</th>
+                    <th>Unit</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <span className="item-name">
+                        On-site installation and programming
+                      </span>
+                      {doc.installationFree ? (
+                        <div className="item-note">
+                          <span className="complimentary">Complimentary</span>
+                        </div>
+                      ) : null}
+                    </td>
+                    <td>1</td>
+                    <td>Lot</td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+          )}
+
+          {hasInstallation && showPrices && (
             <section className="quote-section">
               <div className="quote-section-head">
                 <span className="quote-section-num">
@@ -224,11 +286,13 @@ export function DocumentPreview({
       )}
 
       <div className="quote-summary">
+        {showPrices ? (
+        <>
         <div className="total-line">
           <span>Included items</span>
           <strong>{formatMoney(t.productsClient, currency)}</strong>
         </div>
-        {(doc.installationPercent > 0 || t.installationOriginal > 0) && (
+        {hasInstallation && (
           <div className="total-line">
             <span>Installation</span>
             <strong>
@@ -256,6 +320,8 @@ export function DocumentPreview({
             <strong>− {formatMoney(t.discount, currency)}</strong>
           </div>
         )}
+        </>
+        ) : null}
         <div className="total-line final">
           <span>{totalLabel}</span>
           <strong>{formatMoney(t.grand, currency)}</strong>

@@ -49,6 +49,8 @@ export type DocumentPayload = {
   markupPercent: number;
   installationPercent: number;
   installationFree: boolean;
+  /** When false the client document lists items without unit prices or amounts; only totals are shown. */
+  showItemPrices: boolean;
   clientNote: string;
   paymentTerms: string;
   warrantyTerms: string;

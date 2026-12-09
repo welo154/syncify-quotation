@@ -53,6 +53,7 @@ export function blankQuote(): QuotePayload {
     markupPercent: 0,
     installationPercent: 10,
     installationFree: false,
+    showItemPrices: true,
     clientNote: "",
     paymentTerms: "",
     warrantyTerms: "",
@@ -84,6 +85,7 @@ export function blankInvoice(): InvoicePayload {
     markupPercent: 0,
     installationPercent: 10,
     installationFree: false,
+    showItemPrices: true,
     clientNote: "",
     paymentTerms: "",
     warrantyTerms: "",
@@ -117,6 +119,7 @@ export function quoteToInvoice(quote: QuotePayload & { id?: string }): InvoicePa
     markupPercent: quote.markupPercent,
     installationPercent: quote.installationPercent,
     installationFree: quote.installationFree,
+    showItemPrices: quote.showItemPrices,
     clientNote: quote.clientNote,
     paymentTerms: quote.paymentTerms,
     warrantyTerms: quote.warrantyTerms,
@@ -132,6 +135,7 @@ export function quoteToInvoice(quote: QuotePayload & { id?: string }): InvoicePa
 export function normalizeDocument<T extends DocumentPayload>(raw: T): T {
   return {
     ...raw,
+    showItemPrices: raw.showItemPrices !== false,
     sections: ensureInstallationSection(
       Array.isArray(raw.sections) ? (raw.sections as Section[]) : blankSections()
     ),

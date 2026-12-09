@@ -28,6 +28,7 @@ function toPayload(row: {
   markupPercent: number;
   installationPercent: number;
   installationFree: boolean;
+  showItemPrices: boolean;
   clientNote: string;
   paymentTerms: string;
   warrantyTerms: string;
@@ -54,6 +55,7 @@ function toPayload(row: {
     markupPercent: row.markupPercent,
     installationPercent: row.installationPercent,
     installationFree: row.installationFree,
+    showItemPrices: row.showItemPrices,
     clientNote: row.clientNote,
     paymentTerms: row.paymentTerms,
     warrantyTerms: row.warrantyTerms,
@@ -122,6 +124,7 @@ export async function updateQuoteAction(id: string, payload: QuotePayload) {
       markupPercent: data.markupPercent,
       installationPercent: data.installationPercent,
       installationFree: data.installationFree,
+      showItemPrices: data.showItemPrices,
       clientNote: data.clientNote,
       paymentTerms: data.paymentTerms,
       warrantyTerms: data.warrantyTerms,

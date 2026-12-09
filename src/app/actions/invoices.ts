@@ -34,6 +34,7 @@ function toPayload(row: {
   markupPercent: number;
   installationPercent: number;
   installationFree: boolean;
+  showItemPrices: boolean;
   clientNote: string;
   paymentTerms: string;
   warrantyTerms: string;
@@ -61,6 +62,7 @@ function toPayload(row: {
     markupPercent: row.markupPercent,
     installationPercent: row.installationPercent,
     installationFree: row.installationFree,
+    showItemPrices: row.showItemPrices,
     clientNote: row.clientNote,
     paymentTerms: row.paymentTerms,
     warrantyTerms: row.warrantyTerms,
@@ -95,6 +97,7 @@ export async function createInvoiceAction() {
       markupPercent: blank.markupPercent,
       installationPercent: blank.installationPercent,
       installationFree: blank.installationFree,
+      showItemPrices: blank.showItemPrices,
       clientNote: blank.clientNote,
       paymentTerms: blank.paymentTerms,
       warrantyTerms: blank.warrantyTerms,
@@ -148,6 +151,7 @@ export async function createInvoiceFromQuoteAction(quoteId: string) {
       markupPercent: payload.markupPercent,
       installationPercent: payload.installationPercent,
       installationFree: payload.installationFree,
+      showItemPrices: payload.showItemPrices,
       clientNote: payload.clientNote,
       paymentTerms: payload.paymentTerms,
       warrantyTerms: payload.warrantyTerms,
@@ -207,6 +211,7 @@ export async function updateInvoiceAction(id: string, payload: InvoicePayload) {
       markupPercent: data.markupPercent,
       installationPercent: data.installationPercent,
       installationFree: data.installationFree,
+      showItemPrices: data.showItemPrices,
       clientNote: data.clientNote,
       paymentTerms: data.paymentTerms,
       warrantyTerms: data.warrantyTerms,

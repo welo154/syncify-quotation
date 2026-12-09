@@ -8,6 +8,7 @@ Staff quotations and invoices for SYNCIFY smart home projects. Next.js on Vercel
 - Shared quote and invoice history with created/edited-by audit trail
 - Permanent installation section (% of products; complimentary option with original price shown)
 - Internal markup % (staff-only control; client sees marked-up prices)
+- "Show price of each item" checkbox: turn it off to give the client items and quantities only, with just the total price
 - Discount warning when above 7% (staff confirmation required)
 - Room-prefixed item names on the client document
 - Money formatting without trailing `.00`
