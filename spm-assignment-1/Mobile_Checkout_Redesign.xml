@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Project xmlns="http://schemas.microsoft.com/project">
+<SaveVersion>14</SaveVersion><Name>Mobile Checkout Redesign</Name><Title>Mobile Checkout Redesign</Title>
+<Author>Ahmed Waleed Hussien (ID 2300682)</Author>
+<ScheduleFromStart>1</ScheduleFromStart><StartDate>2026-12-01T08:00:00</StartDate><FinishDate>2027-01-07T17:00:00</FinishDate>
+<FYStartDate>1</FYStartDate><CriticalSlackLimit>0</CriticalSlackLimit><CurrencyDigits>2</CurrencyDigits><CurrencySymbol>$</CurrencySymbol><CurrencyCode>USD</CurrencyCode><CurrencySymbolPosition>0</CurrencySymbolPosition>
+<CalendarUID>1</CalendarUID><DefaultStartTime>08:00:00</DefaultStartTime><DefaultFinishTime>17:00:00</DefaultFinishTime><MinutesPerDay>480</MinutesPerDay><MinutesPerWeek>2400</MinutesPerWeek><DaysPerMonth>20</DaysPerMonth>
+<DefaultTaskType>0</DefaultTaskType><DefaultFixedCostAccrual>3</DefaultFixedCostAccrual><DefaultStandardRate>0</DefaultStandardRate><DefaultOvertimeRate>0</DefaultOvertimeRate><DurationFormat>7</DurationFormat><WorkFormat>2</WorkFormat>
+<EditableActualCosts>0</EditableActualCosts><HonorConstraints>1</HonorConstraints><MultipleCriticalPaths>0</MultipleCriticalPaths><NewTasksEffortDriven>0</NewTasksEffortDriven><NewTasksEstimated>0</NewTasksEstimated><WeekStartDay>0</WeekStartDay>
+<CurrentDate>2026-12-01T08:00:00</CurrentDate><BaselineForEarnedValue>0</BaselineForEarnedValue><NewTaskStartDate>0</NewTaskStartDate>
+<Calendars><Calendar><UID>1</UID><Name>Standard</Name><IsBaseCalendar>1</IsBaseCalendar><BaseCalendarUID>-1</BaseCalendarUID><WeekDays>
+<WeekDay><DayType>1</DayType><DayWorking>0</DayWorking></WeekDay>
+<WeekDay><DayType>2</DayType><DayWorking>1</DayWorking><WorkingTimes><WorkingTime><FromTime>08:00:00</FromTime><ToTime>12:00:00</ToTime></WorkingTime><WorkingTime><FromTime>13:00:00</FromTime><ToTime>17:00:00</ToTime></WorkingTime></WorkingTimes></WeekDay>
+<WeekDay><DayType>3</DayType><DayWorking>1</DayWorking><WorkingTimes><WorkingTime><FromTime>08:00:00</FromTime><ToTime>12:00:00</ToTime></WorkingTime><WorkingTime><FromTime>13:00:00</FromTime><ToTime>17:00:00</ToTime></WorkingTime></WorkingTimes></WeekDay>
+<WeekDay><DayType>4</DayType><DayWorking>1</DayWorking><WorkingTimes><WorkingTime><FromTime>08:00:00</FromTime><ToTime>12:00:00</ToTime></WorkingTime><WorkingTime><FromTime>13:00:00</FromTime><ToTime>17:00:00</ToTime></WorkingTime></WorkingTimes></WeekDay>
+<WeekDay><DayType>5</DayType><DayWorking>1</DayWorking><WorkingTimes><WorkingTime><FromTime>08:00:00</FromTime><ToTime>12:00:00</ToTime></WorkingTime><WorkingTime><FromTime>13:00:00</FromTime><ToTime>17:00:00</ToTime></WorkingTime></WorkingTimes></WeekDay>
+<WeekDay><DayType>6</DayType><DayWorking>1</DayWorking><WorkingTimes><WorkingTime><FromTime>08:00:00</FromTime><ToTime>12:00:00</ToTime></WorkingTime><WorkingTime><FromTime>13:00:00</FromTime><ToTime>17:00:00</ToTime></WorkingTime></WorkingTimes></WeekDay>
+<WeekDay><DayType>7</DayType><DayWorking>0</DayWorking></WeekDay>
+</WeekDays></Calendar></Calendars>
+<Tasks>
+<Task><UID>0</UID><ID>0</ID><Name>Mobile Checkout Redesign</Name><Type>1</Type><IsNull>0</IsNull><WBS>0</WBS><OutlineNumber>0</OutlineNumber><OutlineLevel>0</OutlineLevel><Start>2026-12-01T08:00:00</Start><Finish>2027-01-07T17:00:00</Finish><Duration>PT224H0M0S</Duration><DurationFormat>7</DurationFormat><Work>PT288H0M0S</Work><Cost>1144000</Cost><Milestone>0</Milestone><Summary>1</Summary><Critical>1</Critical><CalendarUID>-1</CalendarUID><Baseline><Number>0</Number><Start>2026-12-01T08:00:00</Start><Finish>2027-01-07T17:00:00</Finish><Duration>PT224H0M0S</Duration><DurationFormat>7</DurationFormat><Work>PT288H0M0S</Work><Cost>1144000</Cost></Baseline></Task>
+<Task>
+<UID>1</UID><ID>1</ID><Name>Project Scope &amp; Architecture Setup</Name><Type>0</Type><IsNull>0</IsNull><WBS>1</WBS><OutlineNumber>1</OutlineNumber><OutlineLevel>1</OutlineLevel><Priority>500</Priority>
+<Start>2026-12-01T08:00:00</Start><Finish>2026-12-07T17:00:00</Finish><Duration>PT40H0M0S</Duration><DurationFormat>7</DurationFormat><Work>PT40H0M0S</Work><Cost>200000</Cost>
+<EffortDriven>0</EffortDriven><Estimated>0</Estimated><Milestone>0</Milestone><Summary>0</Summary><Critical>1</Critical><TotalSlack>0</TotalSlack><ConstraintType>0</ConstraintType><CalendarUID>-1</CalendarUID><Manual>0</Manual>
+<Baseline><Number>0</Number><Start>2026-12-01T08:00:00</Start><Finish>2026-12-07T17:00:00</Finish><Duration>PT40H0M0S</Duration><DurationFormat>7</DurationFormat><Work>PT40H0M0S</Work><Cost>200000</Cost></Baseline>
+</Task>
+<Task>
+<UID>2</UID><ID>2</ID><Name>User Authentication Module</Name><Type>0</Type><IsNull>0</IsNull><WBS>2</WBS><OutlineNumber>2</OutlineNumber><OutlineLevel>1</OutlineLevel><Priority>500</Priority>
+<Start>2026-12-08T08:00:00</Start><Finish>2026-12-17T17:00:00</Finish><Duration>PT64H0M0S</Duration><DurationFormat>7</DurationFormat><Work>PT64H0M0S</Work><Cost>256000</Cost>
+<EffortDriven>0</EffortDriven><Estimated>0</Estimated><Milestone>0</Milestone><Summary>0</Summary><Critical>0</Critical><TotalSlack>9600</TotalSlack><ConstraintType>0</ConstraintType><CalendarUID>-1</CalendarUID><Manual>0</Manual>
+<PredecessorLink><PredecessorUID>1</PredecessorUID><Type>1</Type><CrossProject>0</CrossProject><LinkLag>0</LinkLag><LagFormat>7</LagFormat></PredecessorLink>
+<Baseline><Number>0</Number><Start>2026-12-08T08:00:00</Start><Finish>2026-12-17T17:00:00</Finish><Duration>PT64H0M0S</Duration><DurationFormat>7</DurationFormat><Work>PT64H0M0S</Work><Cost>256000</Cost></Baseline>
+</Task>
+<Task>
+<UID>3</UID><ID>3</ID><Name>Product Catalog &amp; Search</Name><Type>0</Type><IsNull>0</IsNull><WBS>3</WBS><OutlineNumber>3</OutlineNumber><OutlineLevel>1</OutlineLevel><Priority>500</Priority>
+<Start>2026-12-08T08:00:00</Start><Finish>2026-12-21T17:00:00</Finish><Duration>PT80H0M0S</Duration><DurationFormat>7</DurationFormat><Work>PT80H0M0S</Work><Cost>320000</Cost>
+<EffortDriven>0</EffortDriven><Estimated>0</Estimated><Milestone>0</Milestone><Summary>0</Summary><Critical>1</Critical><TotalSlack>0</TotalSlack><ConstraintType>0</ConstraintType><CalendarUID>-1</CalendarUID><Manual>0</Manual>
+<PredecessorLink><PredecessorUID>1</PredecessorUID><Type>1</Type><CrossProject>0</CrossProject><LinkLag>0</LinkLag><LagFormat>7</LagFormat></PredecessorLink>
+<Baseline><Number>0</Number><Start>2026-12-08T08:00:00</Start><Finish>2026-12-21T17:00:00</Finish><Duration>PT80H0M0S</Duration><DurationFormat>7</DurationFormat><Work>PT80H0M0S</Work><Cost>320000</Cost></Baseline>
+</Task>
+<Task>
+<UID>4</UID><ID>4</ID><Name>Payment Gateway Integration</Name><Type>0</Type><IsNull>0</IsNull><WBS>4</WBS><OutlineNumber>4</OutlineNumber><OutlineLevel>1</OutlineLevel><Priority>500</Priority>
+<Start>2026-12-22T08:00:00</Start><Finish>2026-12-30T17:00:00</Finish><Duration>PT56H0M0S</Duration><DurationFormat>7</DurationFormat><Work>PT56H0M0S</Work><Cost>224000</Cost>
+<EffortDriven>0</EffortDriven><Estimated>0</Estimated><Milestone>0</Milestone><Summary>0</Summary><Critical>1</Critical><TotalSlack>0</TotalSlack><ConstraintType>0</ConstraintType><CalendarUID>-1</CalendarUID><Manual>0</Manual>
+<PredecessorLink><PredecessorUID>2</PredecessorUID><Type>1</Type><CrossProject>0</CrossProject><LinkLag>0</LinkLag><LagFormat>7</LagFormat></PredecessorLink>
+<PredecessorLink><PredecessorUID>3</PredecessorUID><Type>1</Type><CrossProject>0</CrossProject><LinkLag>0</LinkLag><LagFormat>7</LagFormat></PredecessorLink>
+<Baseline><Number>0</Number><Start>2026-12-22T08:00:00</Start><Finish>2026-12-30T17:00:00</Finish><Duration>PT56H0M0S</Duration><DurationFormat>7</DurationFormat><Work>PT56H0M0S</Work><Cost>224000</Cost></Baseline>
+</Task>
+<Task>
+<UID>5</UID><ID>5</ID><Name>System Testing &amp; QA</Name><Type>0</Type><IsNull>0</IsNull><WBS>5</WBS><OutlineNumber>5</OutlineNumber><OutlineLevel>1</OutlineLevel><Priority>500</Priority>
+<Start>2026-12-31T08:00:00</Start><Finish>2027-01-07T17:00:00</Finish><Duration>PT48H0M0S</Duration><DurationFormat>7</DurationFormat><Work>PT48H0M0S</Work><Cost>144000</Cost>
+<EffortDriven>0</EffortDriven><Estimated>0</Estimated><Milestone>0</Milestone><Summary>0</Summary><Critical>1</Critical><TotalSlack>0</TotalSlack><ConstraintType>0</ConstraintType><CalendarUID>-1</CalendarUID><Manual>0</Manual>
+<PredecessorLink><PredecessorUID>4</PredecessorUID><Type>1</Type><CrossProject>0</CrossProject><LinkLag>0</LinkLag><LagFormat>7</LagFormat></PredecessorLink>
+<Baseline><Number>0</Number><Start>2026-12-31T08:00:00</Start><Finish>2027-01-07T17:00:00</Finish><Duration>PT48H0M0S</Duration><DurationFormat>7</DurationFormat><Work>PT48H0M0S</Work><Cost>144000</Cost></Baseline>
+</Task>
+<Task>
+<UID>6</UID><ID>6</ID><Name>Architecture Review Milestone</Name><Type>0</Type><IsNull>0</IsNull><WBS>6</WBS><OutlineNumber>6</OutlineNumber><OutlineLevel>1</OutlineLevel><Priority>500</Priority>
+<Start>2026-12-07T17:00:00</Start><Finish>2026-12-07T17:00:00</Finish><Duration>PT0H0M0S</Duration><DurationFormat>7</DurationFormat><Work>PT0H0M0S</Work><Cost>0</Cost>
+<EffortDriven>0</EffortDriven><Estimated>0</Estimated><Milestone>1</Milestone><Summary>0</Summary><Critical>0</Critical><TotalSlack>110400</TotalSlack><ConstraintType>0</ConstraintType><CalendarUID>-1</CalendarUID><Manual>0</Manual>
+<PredecessorLink><PredecessorUID>1</PredecessorUID><Type>1</Type><CrossProject>0</CrossProject><LinkLag>0</LinkLag><LagFormat>7</LagFormat></PredecessorLink>
+<Baseline><Number>0</Number><Start>2026-12-07T17:00:00</Start><Finish>2026-12-07T17:00:00</Finish><Duration>PT0H0M0S</Duration><DurationFormat>7</DurationFormat><Work>PT0H0M0S</Work><Cost>0</Cost></Baseline>
+</Task>
+<Task>
+<UID>7</UID><ID>7</ID><Name>Final App Deployment Milestone</Name><Type>0</Type><IsNull>0</IsNull><WBS>7</WBS><OutlineNumber>7</OutlineNumber><OutlineLevel>1</OutlineLevel><Priority>500</Priority>
+<Start>2027-01-07T17:00:00</Start><Finish>2027-01-07T17:00:00</Finish><Duration>PT0H0M0S</Duration><DurationFormat>7</DurationFormat><Work>PT0H0M0S</Work><Cost>0</Cost>
+<EffortDriven>0</EffortDriven><Estimated>0</Estimated><Milestone>1</Milestone><Summary>0</Summary><Critical>1</Critical><TotalSlack>0</TotalSlack><ConstraintType>0</ConstraintType><CalendarUID>-1</CalendarUID><Manual>0</Manual>
+<PredecessorLink><PredecessorUID>5</PredecessorUID><Type>1</Type><CrossProject>0</CrossProject><LinkLag>0</LinkLag><LagFormat>7</LagFormat></PredecessorLink>
+<Baseline><Number>0</Number><Start>2027-01-07T17:00:00</Start><Finish>2027-01-07T17:00:00</Finish><Duration>PT0H0M0S</Duration><DurationFormat>7</DurationFormat><Work>PT0H0M0S</Work><Cost>0</Cost></Baseline>
+</Task>
+</Tasks><Resources>
+<Resource><UID>0</UID><ID>0</ID><Type>1</Type><IsNull>0</IsNull></Resource>
+<Resource><UID>1</UID><ID>1</ID><Name>Lead Architect</Name><Type>1</Type><IsNull>0</IsNull><Initials>LA</Initials><MaxUnits>1.00</MaxUnits><StandardRate>50</StandardRate><StandardRateFormat>2</StandardRateFormat><OvertimeRate>0</OvertimeRate><OvertimeRateFormat>2</OvertimeRateFormat><CostPerUse>0</CostPerUse><AccrueAt>3</AccrueAt><CalendarUID>1</CalendarUID><Work>PT40H0M0S</Work><Cost>200000</Cost><Baseline><Number>0</Number><Work>PT40H0M0S</Work><Cost>200000</Cost></Baseline></Resource>
+<Resource><UID>2</UID><ID>2</ID><Name>Senior Developer</Name><Type>1</Type><IsNull>0</IsNull><Initials>SD</Initials><MaxUnits>1.00</MaxUnits><StandardRate>40</StandardRate><StandardRateFormat>2</StandardRateFormat><OvertimeRate>0</OvertimeRate><OvertimeRateFormat>2</OvertimeRateFormat><CostPerUse>0</CostPerUse><AccrueAt>3</AccrueAt><CalendarUID>1</CalendarUID><Work>PT200H0M0S</Work><Cost>800000</Cost><Baseline><Number>0</Number><Work>PT200H0M0S</Work><Cost>800000</Cost></Baseline></Resource>
+<Resource><UID>3</UID><ID>3</ID><Name>QA Engineer</Name><Type>1</Type><IsNull>0</IsNull><Initials>QA</Initials><MaxUnits>1.00</MaxUnits><StandardRate>30</StandardRate><StandardRateFormat>2</StandardRateFormat><OvertimeRate>0</OvertimeRate><OvertimeRateFormat>2</OvertimeRateFormat><CostPerUse>0</CostPerUse><AccrueAt>3</AccrueAt><CalendarUID>1</CalendarUID><Work>PT48H0M0S</Work><Cost>144000</Cost><Baseline><Number>0</Number><Work>PT48H0M0S</Work><Cost>144000</Cost></Baseline></Resource>
+</Resources><Assignments>
+<Assignment><UID>1</UID><TaskUID>1</TaskUID><ResourceUID>1</ResourceUID><Units>1</Units><Work>PT40H0M0S</Work><RegularWork>PT40H0M0S</RegularWork><RemainingWork>PT40H0M0S</RemainingWork><Cost>200000</Cost><Start>2026-12-01T08:00:00</Start><Finish>2026-12-07T17:00:00</Finish><WorkContour>0</WorkContour><Baseline><Number>0</Number><Start>2026-12-01T08:00:00</Start><Finish>2026-12-07T17:00:00</Finish><Work>PT40H0M0S</Work><Cost>200000</Cost></Baseline></Assignment>
+<Assignment><UID>2</UID><TaskUID>2</TaskUID><ResourceUID>2</ResourceUID><Units>1</Units><Work>PT64H0M0S</Work><RegularWork>PT64H0M0S</RegularWork><RemainingWork>PT64H0M0S</RemainingWork><Cost>256000</Cost><Start>2026-12-08T08:00:00</Start><Finish>2026-12-17T17:00:00</Finish><WorkContour>0</WorkContour><Baseline><Number>0</Number><Start>2026-12-08T08:00:00</Start><Finish>2026-12-17T17:00:00</Finish><Work>PT64H0M0S</Work><Cost>256000</Cost></Baseline></Assignment>
+<Assignment><UID>3</UID><TaskUID>3</TaskUID><ResourceUID>2</ResourceUID><Units>1</Units><Work>PT80H0M0S</Work><RegularWork>PT80H0M0S</RegularWork><RemainingWork>PT80H0M0S</RemainingWork><Cost>320000</Cost><Start>2026-12-08T08:00:00</Start><Finish>2026-12-21T17:00:00</Finish><WorkContour>0</WorkContour><Baseline><Number>0</Number><Start>2026-12-08T08:00:00</Start><Finish>2026-12-21T17:00:00</Finish><Work>PT80H0M0S</Work><Cost>320000</Cost></Baseline></Assignment>
+<Assignment><UID>4</UID><TaskUID>4</TaskUID><ResourceUID>2</ResourceUID><Units>1</Units><Work>PT56H0M0S</Work><RegularWork>PT56H0M0S</RegularWork><RemainingWork>PT56H0M0S</RemainingWork><Cost>224000</Cost><Start>2026-12-22T08:00:00</Start><Finish>2026-12-30T17:00:00</Finish><WorkContour>0</WorkContour><Baseline><Number>0</Number><Start>2026-12-22T08:00:00</Start><Finish>2026-12-30T17:00:00</Finish><Work>PT56H0M0S</Work><Cost>224000</Cost></Baseline></Assignment>
+<Assignment><UID>5</UID><TaskUID>5</TaskUID><ResourceUID>3</ResourceUID><Units>1</Units><Work>PT48H0M0S</Work><RegularWork>PT48H0M0S</RegularWork><RemainingWork>PT48H0M0S</RemainingWork><Cost>144000</Cost><Start>2026-12-31T08:00:00</Start><Finish>2027-01-07T17:00:00</Finish><WorkContour>0</WorkContour><Baseline><Number>0</Number><Start>2026-12-31T08:00:00</Start><Finish>2027-01-07T17:00:00</Finish><Work>PT48H0M0S</Work><Cost>144000</Cost></Baseline></Assignment>
+</Assignments></Project>
