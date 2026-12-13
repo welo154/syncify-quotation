@@ -14,8 +14,15 @@ export default async function LoginPage({
         <img src="/syncify-logo.png" alt="SYNCIFY" />
         <h1>Staff login</h1>
         <p className="sub">Sign in to manage quotations and invoices.</p>
-        {params.error ? (
-          <div className="login-error">Invalid email or password.</div>
+        {params.error === "disabled" ? (
+          <div className="login-error">
+            Your account is disabled. Ask an admin to reactivate it.
+          </div>
+        ) : params.error ? (
+          <div className="login-error">
+            Invalid email or password. Ask an admin to reset your password if you
+            have forgotten it.
+          </div>
         ) : null}
         <form action={loginAction}>
           <label>

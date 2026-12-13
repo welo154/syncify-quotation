@@ -19,10 +19,8 @@ export default auth((req) => {
     return NextResponse.redirect(new URL("/", req.nextUrl.origin));
   }
 
-  if (pathname.startsWith("/admin") && req.auth?.user?.role !== "admin") {
-    return NextResponse.redirect(new URL("/", req.nextUrl.origin));
-  }
-
+  // Admin-only pages check the role against the database (requireAdmin), so a
+  // role change applies immediately without the user signing in again.
   return NextResponse.next();
 });
 

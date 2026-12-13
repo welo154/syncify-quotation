@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { Prisma } from "@prisma/client";
 import { blankQuote, ensureInstallationSection, normalizeDocument } from "@/lib/document";
-import { allocateDocumentNumber } from "@/lib/document-numbers";
+import { createWithDocumentNumber } from "@/lib/document-numbers";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/session";
 import { computeTotals } from "@/lib/totals";
@@ -68,16 +68,17 @@ function toPayload(row: {
 export async function createQuoteAction() {
   const user = await requireUser();
   const blank = blankQuote();
-  const quoteNumber = await allocateDocumentNumber("quote");
-  const quote = await prisma.quote.create({
-    data: {
-      ...blank,
-      quoteNumber,
-      sections: blank.sections as unknown as Prisma.InputJsonValue,
-      createdById: user.id,
-      updatedById: user.id,
-    },
-  });
+  const quote = await createWithDocumentNumber("quote", (quoteNumber) =>
+    prisma.quote.create({
+      data: {
+        ...blank,
+        quoteNumber,
+        sections: blank.sections as unknown as Prisma.InputJsonValue,
+        createdById: user.id,
+        updatedById: user.id,
+      },
+    })
+  );
   await prisma.quoteEvent.create({
     data: {
       quoteId: quote.id,

@@ -20,7 +20,9 @@ export function blankSections(): Section[] {
 }
 
 export function ensureInstallationSection(sections: Section[]): Section[] {
-  const products = sections.filter((s) => !s.locked && s.name.toLowerCase() !== "installation");
+  // Only the system-managed (locked) section is replaced. A room the user
+  // happens to name "Installation" keeps its items.
+  const products = sections.filter((s) => !s.locked);
   const installation: Section = {
     id: sections.find((s) => s.locked)?.id ?? uid(),
     name: "Installation",

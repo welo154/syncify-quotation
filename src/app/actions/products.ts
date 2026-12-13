@@ -28,6 +28,8 @@ function normalizeCode(raw: string): string {
   return raw.trim().toUpperCase().replace(/\s+/g, "-");
 }
 
+type ActionResult = { ok?: boolean; error?: string };
+
 function readProductFields(formData: FormData) {
   const code = normalizeCode(String(formData.get("code") ?? ""));
   const name = String(formData.get("name") ?? "").trim();
@@ -42,57 +44,68 @@ function readProductFields(formData: FormData) {
   const active = String(formData.get("active") ?? "true") !== "false";
 
   if (!code || code.length > 60) {
-    throw new Error("Product code is required (max 60 characters).");
+    return { error: "Product code is required (max 60 characters)." } as const;
   }
   if (!name || name.length > 300) {
-    throw new Error("Product name is required (max 300 characters).");
+    return { error: "Product name is required (max 300 characters)." } as const;
   }
 
-  return { code, name, category, description, unit, unitPrice, currency, active };
+  return { data: { code, name, category, description, unit, unitPrice, currency, active } } as const;
 }
 
-export async function createProductAction(formData: FormData): Promise<void> {
+export async function createProductAction(formData: FormData): Promise<ActionResult> {
   await requireUser();
-  const data = readProductFields(formData);
+  const parsed = readProductFields(formData);
+  if ("error" in parsed) return { error: parsed.error };
+  const { data } = parsed;
 
   const existing = await prisma.product.findUnique({ where: { code: data.code } });
   if (existing) {
-    throw new Error(`A product with code ${data.code} already exists.`);
+    return { error: `A product with code ${data.code} already exists.` };
   }
 
   await prisma.product.create({ data });
   revalidatePath("/products");
+  return { ok: true };
 }
 
-export async function updateProductAction(formData: FormData): Promise<void> {
+export async function updateProductAction(formData: FormData): Promise<ActionResult> {
   await requireUser();
   const id = String(formData.get("id") ?? "");
-  if (!id) throw new Error("Missing product id.");
+  if (!id) return { error: "Missing product id." };
 
-  const data = readProductFields(formData);
+  const parsed = readProductFields(formData);
+  if ("error" in parsed) return { error: parsed.error };
+  const { data } = parsed;
 
   const clash = await prisma.product.findFirst({
     where: { code: data.code, NOT: { id } },
   });
   if (clash) {
-    throw new Error(`A product with code ${data.code} already exists.`);
+    return { error: `A product with code ${data.code} already exists.` };
   }
+
+  const existing = await prisma.product.findUnique({ where: { id } });
+  if (!existing) return { error: "This product no longer exists. Refresh the page." };
 
   await prisma.product.update({
     where: { id },
     data,
   });
   revalidatePath("/products");
+  return { ok: true };
 }
 
 export async function setProductActiveAction(
   productId: string,
   active: boolean
-): Promise<void> {
+): Promise<ActionResult> {
   await requireUser();
-  await prisma.product.update({
+  const result = await prisma.product.updateMany({
     where: { id: productId },
     data: { active },
   });
+  if (result.count === 0) return { error: "This product no longer exists. Refresh the page." };
   revalidatePath("/products");
+  return { ok: true };
 }

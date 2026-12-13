@@ -7,6 +7,7 @@ import {
   setProductActiveAction,
   updateProductAction,
 } from "@/app/actions/products";
+import { networkMessage } from "@/lib/errors";
 import { formatMoney } from "@/lib/money";
 
 export type ProductRow = {
@@ -94,12 +95,16 @@ export function ProductCatalog({ products }: { products: ProductRow[] }) {
     setMessage("");
     startTransition(async () => {
       try {
-        await createProductAction(toFormData(createForm));
+        const result = await createProductAction(toFormData(createForm));
+        if (result?.error) {
+          setError(result.error);
+          return;
+        }
         setCreateForm(emptyForm);
         setMessage("Product added.");
         router.refresh();
       } catch (err) {
-        setError(err instanceof Error ? err.message : "Could not add product.");
+        setError(networkMessage(err, "Could not add product."));
       }
     });
   }
@@ -111,12 +116,16 @@ export function ProductCatalog({ products }: { products: ProductRow[] }) {
     setMessage("");
     startTransition(async () => {
       try {
-        await updateProductAction(toFormData(editForm, { id: editingId }));
+        const result = await updateProductAction(toFormData(editForm, { id: editingId }));
+        if (result?.error) {
+          setError(result.error);
+          return;
+        }
         setEditingId(null);
         setMessage("Product updated.");
         router.refresh();
       } catch (err) {
-        setError(err instanceof Error ? err.message : "Could not update product.");
+        setError(networkMessage(err, "Could not update product."));
       }
     });
   }
@@ -126,12 +135,16 @@ export function ProductCatalog({ products }: { products: ProductRow[] }) {
     setMessage("");
     startTransition(async () => {
       try {
-        await setProductActiveAction(p.id, !p.active);
+        const result = await setProductActiveAction(p.id, !p.active);
+        if (result?.error) {
+          setError(result.error);
+          return;
+        }
         setMessage(p.active ? "Product deactivated." : "Product activated.");
         if (editingId === p.id) setEditingId(null);
         router.refresh();
       } catch (err) {
-        setError(err instanceof Error ? err.message : "Could not update status.");
+        setError(networkMessage(err, "Could not update status."));
       }
     });
   }

@@ -102,6 +102,17 @@ export function DocumentEditor({
 
   const totals = useMemo(() => computeTotals(state), [state]);
 
+  const hasUnsavedChanges = saveStatus === "Unsaved changes" || saveStatus === "Save failed";
+  useEffect(() => {
+    if (!hasUnsavedChanges) return;
+    const warn = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [hasUnsavedChanges]);
+
   useEffect(() => {
     if (!toast) return;
     const t = setTimeout(() => setToast(""), 3500);
@@ -129,11 +140,13 @@ export function DocumentEditor({
   }
 
   function updateSection(sectionId: string, updater: (s: Section) => Section) {
-    patch({
+    setState((prev) => ({
+      ...prev,
       sections: ensureInstallationSection(
-        state.sections.map((s) => (s.id === sectionId ? updater(s) : s))
+        prev.sections.map((s) => (s.id === sectionId ? updater(s) : s))
       ),
-    });
+    }));
+    setSaveStatus("Unsaved changes");
   }
 
   async function runSave(acknowledged = state.discountAcknowledged) {
@@ -143,7 +156,12 @@ export function DocumentEditor({
       sections: ensureInstallationSection(state.sections),
     };
     setSaveStatus("Saving…");
-    const result = await onSave(payload);
+    let result: { error?: string; ok?: boolean };
+    try {
+      result = await onSave(payload);
+    } catch {
+      result = { error: "Could not save. Check your connection and try again." };
+    }
     if (result.error) {
       setToast(result.error);
       setSaveStatus("Save failed");
@@ -186,13 +204,21 @@ export function DocumentEditor({
     startTransition(async () => {
       const saved = await runSave(true);
       if (!saved) return;
+      await recordPrintAndOpen();
+    });
+  }
+
+  async function recordPrintAndOpen() {
+    try {
       const printed = await onPrintRecord();
       if (printed.error) {
         setToast(printed.error);
         return;
       }
-      window.print();
-    });
+    } catch {
+      // Logging the print is not essential; still let the user print.
+    }
+    window.print();
   }
 
   async function confirmDiscount() {
@@ -203,12 +229,7 @@ export function DocumentEditor({
       const saved = await runSave(true);
       if (!saved) return;
       if (action === "print") {
-        const printed = await onPrintRecord();
-        if (printed.error) {
-          setToast(printed.error);
-          return;
-        }
-        window.print();
+        await recordPrintAndOpen();
       }
     });
   }

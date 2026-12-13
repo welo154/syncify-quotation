@@ -8,8 +8,13 @@ import {
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/session";
 
-export default async function AdminUsersPage() {
+export default async function AdminUsersPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ ok?: string; error?: string }>;
+}) {
   const user = await requireAdmin();
+  const params = await searchParams;
   const users = await prisma.user.findMany({ orderBy: { createdAt: "asc" } });
 
   return (
@@ -22,6 +27,9 @@ export default async function AdminUsersPage() {
             <h1>Users</h1>
           </div>
         </div>
+
+        {params.error ? <div className="login-error">{params.error}</div> : null}
+        {params.ok ? <div className="login-success">{params.ok}</div> : null}
 
         <section className="panel">
           <h2>Add user</h2>
@@ -70,16 +78,18 @@ export default async function AdminUsersPage() {
                 <td>{u.name}</td>
                 <td>{u.email}</td>
                 <td>
-                  <form
-                    action={async () => {
-                      "use server";
-                      await setUserRoleAction(
-                        u.id,
-                        u.role === "admin" ? "staff" : "admin"
-                      );
-                    }}
-                  >
-                    <button type="submit" className="button subtle">
+                  <form action={setUserRoleAction}>
+                    <input type="hidden" name="userId" value={u.id} />
+                    <input
+                      type="hidden"
+                      name="role"
+                      value={u.role === "admin" ? "staff" : "admin"}
+                    />
+                    <button
+                      type="submit"
+                      className="button subtle"
+                      title={u.role === "admin" ? "Click to make staff" : "Click to make admin"}
+                    >
                       {u.role}
                     </button>
                   </form>
@@ -91,12 +101,9 @@ export default async function AdminUsersPage() {
                 </td>
                 <td>
                   <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                    <form
-                      action={async () => {
-                        "use server";
-                        await setUserActiveAction(u.id, !u.active);
-                      }}
-                    >
+                    <form action={setUserActiveAction}>
+                      <input type="hidden" name="userId" value={u.id} />
+                      <input type="hidden" name="active" value={u.active ? "false" : "true"} />
                       <button type="submit" className="button subtle">
                         {u.active ? "Deactivate" : "Activate"}
                       </button>

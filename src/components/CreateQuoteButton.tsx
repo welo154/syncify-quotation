@@ -15,8 +15,16 @@ export function CreateQuoteButton() {
       disabled={pending}
       onClick={() =>
         start(async () => {
-          const res = await createQuoteAction();
-          if (res.id) router.push(`/quotes/${res.id}`);
+          try {
+            const res = await createQuoteAction();
+            if ("error" in res && res.error) {
+              alert(res.error);
+              return;
+            }
+            if ("id" in res && res.id) router.push(`/quotes/${res.id}`);
+          } catch {
+            alert("Could not create the quotation. Check your connection and try again.");
+          }
         })
       }
     >

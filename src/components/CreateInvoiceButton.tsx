@@ -15,8 +15,16 @@ export function CreateInvoiceButton() {
       disabled={pending}
       onClick={() =>
         start(async () => {
-          const res = await createInvoiceAction();
-          if (res.id) router.push(`/invoices/${res.id}`);
+          try {
+            const res = await createInvoiceAction();
+            if ("error" in res && res.error) {
+              alert(res.error);
+              return;
+            }
+            if ("id" in res && res.id) router.push(`/invoices/${res.id}`);
+          } catch {
+            alert("Could not create the invoice. Check your connection and try again.");
+          }
         })
       }
     >

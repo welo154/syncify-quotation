@@ -15,9 +15,13 @@ export function ConvertToInvoiceButton({ quoteId }: { quoteId: string }) {
       disabled={pending}
       onClick={() =>
         start(async () => {
-          const res = await createInvoiceFromQuoteAction(quoteId);
-          if (res.id) router.push(`/invoices/${res.id}`);
-          else if (res.error) alert(res.error);
+          try {
+            const res = await createInvoiceFromQuoteAction(quoteId);
+            if ("id" in res && res.id) router.push(`/invoices/${res.id}`);
+            else if ("error" in res && res.error) alert(res.error);
+          } catch {
+            alert("Could not create the invoice. Check your connection and try again.");
+          }
         })
       }
     >

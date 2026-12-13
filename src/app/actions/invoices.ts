@@ -8,7 +8,7 @@ import {
   normalizeDocument,
   quoteToInvoice,
 } from "@/lib/document";
-import { allocateDocumentNumber } from "@/lib/document-numbers";
+import { createWithDocumentNumber } from "@/lib/document-numbers";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/session";
 import { computeTotals } from "@/lib/totals";
@@ -76,38 +76,39 @@ function toPayload(row: {
 export async function createInvoiceAction() {
   const user = await requireUser();
   const blank = blankInvoice();
-  const invoiceNumber = await allocateDocumentNumber("invoice");
-  const invoice = await prisma.invoice.create({
-    data: {
-      invoiceNumber,
-      invoiceDate: blank.invoiceDate,
-      dueDate: blank.dueDate,
-      currency: blank.currency,
-      clientName: blank.clientName,
-      clientContact: blank.clientContact,
-      projectName: blank.projectName,
-      projectLocation: blank.projectLocation,
-      companyName: blank.companyName,
-      companyPhone: blank.companyPhone,
-      companyWeb: blank.companyWeb,
-      logo: blank.logo,
-      discountType: blank.discountType,
-      discountValue: blank.discountValue,
-      discountAcknowledged: blank.discountAcknowledged,
-      markupPercent: blank.markupPercent,
-      installationPercent: blank.installationPercent,
-      installationFree: blank.installationFree,
-      showItemPrices: blank.showItemPrices,
-      clientNote: blank.clientNote,
-      paymentTerms: blank.paymentTerms,
-      warrantyTerms: blank.warrantyTerms,
-      extraTerms: blank.extraTerms,
-      sections: blank.sections as unknown as Prisma.InputJsonValue,
-      status: blank.status,
-      createdById: user.id,
-      updatedById: user.id,
-    },
-  });
+  const invoice = await createWithDocumentNumber("invoice", (invoiceNumber) =>
+    prisma.invoice.create({
+      data: {
+        invoiceNumber,
+        invoiceDate: blank.invoiceDate,
+        dueDate: blank.dueDate,
+        currency: blank.currency,
+        clientName: blank.clientName,
+        clientContact: blank.clientContact,
+        projectName: blank.projectName,
+        projectLocation: blank.projectLocation,
+        companyName: blank.companyName,
+        companyPhone: blank.companyPhone,
+        companyWeb: blank.companyWeb,
+        logo: blank.logo,
+        discountType: blank.discountType,
+        discountValue: blank.discountValue,
+        discountAcknowledged: blank.discountAcknowledged,
+        markupPercent: blank.markupPercent,
+        installationPercent: blank.installationPercent,
+        installationFree: blank.installationFree,
+        showItemPrices: blank.showItemPrices,
+        clientNote: blank.clientNote,
+        paymentTerms: blank.paymentTerms,
+        warrantyTerms: blank.warrantyTerms,
+        extraTerms: blank.extraTerms,
+        sections: blank.sections as unknown as Prisma.InputJsonValue,
+        status: blank.status,
+        createdById: user.id,
+        updatedById: user.id,
+      },
+    })
+  );
   await prisma.invoiceEvent.create({
     data: {
       invoiceId: invoice.id,
@@ -129,40 +130,40 @@ export async function createInvoiceFromQuoteAction(quoteId: string) {
     ...quoteRowToPayload(quote),
     id: quote.id,
   } as QuotePayload & { id: string });
-  const invoiceNumber = await allocateDocumentNumber("invoice");
-
-  const invoice = await prisma.invoice.create({
-    data: {
-      invoiceNumber,
-      invoiceDate: payload.invoiceDate,
-      dueDate: payload.dueDate,
-      currency: payload.currency,
-      clientName: payload.clientName,
-      clientContact: payload.clientContact,
-      projectName: payload.projectName,
-      projectLocation: payload.projectLocation,
-      companyName: payload.companyName,
-      companyPhone: payload.companyPhone,
-      companyWeb: payload.companyWeb,
-      logo: payload.logo,
-      discountType: payload.discountType,
-      discountValue: payload.discountValue,
-      discountAcknowledged: payload.discountAcknowledged,
-      markupPercent: payload.markupPercent,
-      installationPercent: payload.installationPercent,
-      installationFree: payload.installationFree,
-      showItemPrices: payload.showItemPrices,
-      clientNote: payload.clientNote,
-      paymentTerms: payload.paymentTerms,
-      warrantyTerms: payload.warrantyTerms,
-      extraTerms: payload.extraTerms,
-      sections: payload.sections as unknown as Prisma.InputJsonValue,
-      status: payload.status,
-      sourceQuoteId: quoteId,
-      createdById: user.id,
-      updatedById: user.id,
-    },
-  });
+  const invoice = await createWithDocumentNumber("invoice", (invoiceNumber) =>
+    prisma.invoice.create({
+      data: {
+        invoiceNumber,
+        invoiceDate: payload.invoiceDate,
+        dueDate: payload.dueDate,
+        currency: payload.currency,
+        clientName: payload.clientName,
+        clientContact: payload.clientContact,
+        projectName: payload.projectName,
+        projectLocation: payload.projectLocation,
+        companyName: payload.companyName,
+        companyPhone: payload.companyPhone,
+        companyWeb: payload.companyWeb,
+        logo: payload.logo,
+        discountType: payload.discountType,
+        discountValue: payload.discountValue,
+        discountAcknowledged: payload.discountAcknowledged,
+        markupPercent: payload.markupPercent,
+        installationPercent: payload.installationPercent,
+        installationFree: payload.installationFree,
+        showItemPrices: payload.showItemPrices,
+        clientNote: payload.clientNote,
+        paymentTerms: payload.paymentTerms,
+        warrantyTerms: payload.warrantyTerms,
+        extraTerms: payload.extraTerms,
+        sections: payload.sections as unknown as Prisma.InputJsonValue,
+        status: payload.status,
+        sourceQuoteId: quoteId,
+        createdById: user.id,
+        updatedById: user.id,
+      },
+    })
+  );
 
   await prisma.invoiceEvent.create({
     data: {

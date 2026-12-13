@@ -12,10 +12,7 @@ export const authConfig = {
       const isLoggedIn = !!auth?.user;
       const isLogin = pathname.startsWith("/login");
 
-      if (isLogin) return true;
-      if (pathname.startsWith("/admin") && auth?.user?.role !== "admin") {
-        return false;
-      }
+      if (isLogin || pathname.startsWith("/session-ended")) return true;
       return isLoggedIn;
     },
     async jwt({ token, user }) {
